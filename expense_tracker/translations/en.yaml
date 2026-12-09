@@ -1,0 +1,36 @@
+configuration:
+  timezone:
+    name: Timezone
+    description: IANA timezone used for scheduling and for "today" (for example Europe/Brussels).
+  backup_time:
+    name: Backup time
+    description: Time of day (HH:mm, in the timezone above) of the nightly snapshot.
+  local_retention_days:
+    name: Local snapshot retention (days)
+    description: How many days of snapshots to keep in /data/backups. The first snapshot of each month is kept for 12 months.
+  onedrive_enabled:
+    name: Upload backups to OneDrive
+    description: Needs rclone.conf in the add-on config folder. See the Documentation tab.
+  onedrive_remote:
+    name: OneDrive rclone remote
+    description: "remotename:folder, for example onedrive-crypt: or onedrive:expense-tracker-backups."
+  onedrive_retention_days:
+    name: OneDrive retention (days)
+    description: Remote snapshots older than this are deleted after each upload.
+  tailscale_enabled:
+    name: Enable Tailscale node
+    description: Publishes the app as HTTPS on its own tailnet name. Turn off only if you use the LAN fallback port.
+  tailscale_hostname:
+    name: Tailscale hostname
+    description: Node name on the tailnet. Certificate names are public (Certificate Transparency), so pick a neutral one.
+  tailscale_authkey:
+    name: Tailscale auth key
+    description: Only needed on first start (or if /data/tailscale is lost). Remove it afterwards.
+  allowed_tailscale_logins:
+    name: Allowed Tailscale logins
+    description: Optional allow-list of login names. Empty means any tailnet user. Not trustworthy if the LAN fallback port is published.
+  access_password:
+    name: LAN fallback password
+    description: Optional HTTP Basic password (user name is ignored). Set it if you publish the LAN fallback port.
+network:
+  8080/tcp: Optional plain-HTTP LAN fallback (leave disabled normally)

@@ -1,0 +1,45 @@
+name: "Expense Tracker"
+version: "0.8.0"
+slug: expense_tracker
+image: ghcr.io/robhe64/expense-tracker-{arch}   # prebuilt by CI (.github/workflows/release-addon.yml)
+description: "Personal expense tracker with Sankey diagrams"
+arch:
+  - aarch64
+init: false
+startup: application
+boot: auto
+backup: cold                 # stop the add-on while HA backs up /data (consistent SQLite)
+map:
+  - addon_config:rw          # /config in the container; the user places rclone.conf here
+ports:
+  8080/tcp: null             # NOT published by default: access goes through the Tailscale node.
+                             # Setting a host port in the Network tab enables a plain-HTTP LAN fallback
+                             # (no PWA install there; set access_password if you do).
+ports_description:
+  8080/tcp: "Optional plain-HTTP LAN fallback (leave disabled normally)"
+# No "ingress": path-prefixed serving is avoided on purpose (it breaks the PWA scope).
+options:
+  timezone: "Europe/Brussels"
+  backup_time: "03:15"
+  local_retention_days: 14
+  onedrive_enabled: false
+  onedrive_remote: "onedrive:expense-tracker-backups"
+  onedrive_retention_days: 60
+  tailscale_enabled: true
+  tailscale_hostname: "expenses"
+  tailscale_authkey: ""
+  allowed_tailscale_logins: []
+  access_password: ""
+schema:
+  timezone: str
+  backup_time: str
+  local_retention_days: int(1,365)
+  onedrive_enabled: bool
+  onedrive_remote: str
+  onedrive_retention_days: int(1,3650)
+  tailscale_enabled: bool
+  tailscale_hostname: str
+  tailscale_authkey: password?
+  allowed_tailscale_logins:
+    - str
+  access_password: password?

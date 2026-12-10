@@ -1,5 +1,5 @@
 name: "Expense Tracker"
-version: "0.10.0"
+version: "0.10.1"
 slug: expense_tracker
 image: ghcr.io/robhe64/expense-tracker-{arch}   # prebuilt by CI (.github/workflows/release-addon.yml)
 description: "Personal expense tracker with Sankey diagrams"
@@ -9,6 +9,8 @@ init: false
 startup: application
 boot: auto
 backup: cold                 # stop the add-on while HA backs up /data (consistent SQLite)
+backup_exclude:
+  - "*.jsa"                  # JVM class data sharing archive: a regenerable cache, not worth backing up
 map:
   - addon_config:rw          # /config in the container; the user places rclone.conf here
 ports:

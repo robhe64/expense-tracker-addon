@@ -1,5 +1,5 @@
 name: "Expense Tracker"
-version: "0.13.0"
+version: "0.14.0"
 slug: expense_tracker
 image: ghcr.io/robhe64/expense-tracker-{arch}   # prebuilt by CI (.github/workflows/release-addon.yml)
 description: "Personal expense tracker with Sankey diagrams"
